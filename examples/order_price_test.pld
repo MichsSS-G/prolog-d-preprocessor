@@ -1,0 +1,51 @@
+% Тестовая программа для препроцессора Prolog-D -> GNU Prolog
+% Расчёт стоимости заказа с учётом скидки и доставки
+
+задача:-
+    ВЫВОД("Enter item count:"),ПС,
+    ВВОДЦЕЛ(Count),
+    ВЫВОД("Enter item price:"),ПС,
+    ВВОДЦЕЛ(Price),
+    ВЫВОД("Enter delivery distance:"),ПС,
+    ВВОДЦЕЛ(Distance),
+    проверить_ввод(Count,Price,Distance),
+    РАВНО(GoodsTotal,#Count*Price#),
+    скидка(GoodsTotal,Discount),
+    доставка(Distance,Delivery),
+    РАВНО(FinalTotal,#GoodsTotal-Discount+Delivery#),
+    ВЫВОД("Goods total: ",GoodsTotal),ПС,
+    ВЫВОД("Discount: ",Discount),ПС,
+    ВЫВОД("Delivery: ",Delivery),ПС,
+    ВЫВОД("Final total: ",FinalTotal),ПС.
+
+проверить_ввод(Count,Price,Distance):-
+    БОЛЬШЕ(Count,0),
+    БОЛЬШЕ(Price,0),
+    НЕ(МЕНЬШЕ(Distance,0)),!.
+
+проверить_ввод(_,_,_):-
+    ВЫВОД("Invalid input"),ПС,
+    ЛОЖЬ.
+
+скидка(Total,Discount):-
+    БОЛЬШЕ(Total,10000),
+    РАВНО(Discount,#Total/10#),!.
+
+скидка(Total,Discount):-
+    БОЛЬШЕ(Total,5000),
+    РАВНО(Discount,#Total/20#),!.
+
+скидка(_,0).
+
+доставка(Distance,0):-
+    МЕНЬШЕ(Distance,5),!.
+
+доставка(Distance,Delivery):-
+    ИЛИ(МЕНЬШЕ(Distance,20),РАВНО(Distance,20)),
+    РАВНО(Delivery,300),!.
+
+доставка(Distance,Delivery):-
+    БОЛЬШЕ(Distance,20),
+    РАВНО(Delivery,#300+(Distance-20)*15#),!.
+
+?ТИХО,задача.
